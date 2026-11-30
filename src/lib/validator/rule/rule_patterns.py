@@ -103,6 +103,8 @@ class SpeakerRules(Enum):
     # NVL Mode narrator: define/default v = nvl_narrator
     # Ref: https://www.renpy.org/doc/html/nvl_mode.html#getting-started
     NVL_BASIC = Rule(r" = nvl_narrator\s*$")
+    # Dialogue with parenthesis assigned through Character()
+    OBJECT_PARENTHESIS = Rule(r'(?=.*what_prefix\s*=\s*[\'"]\([\'"])(?=.*what_suffix\s*=\s*[\'"]\)[\'"])')
 
 
 class BuiltInSpeakerRules(Enum):

@@ -29,6 +29,7 @@ enum SpeakerRules {
   OBJECT_VAR
   VAR
   NVL_BASIC
+  OBJECT_PARENTHESIS
 }
 
 enum BuiltInSpeakerRules {

@@ -4,9 +4,10 @@ from typing import final
 @final
 class LineState:
     """Holds line information from a file."""
+
     __DOUBLE_QUOTE: str = '"'
     __SINGLE_QUOTE: str = "'"
-    __HASH: str = '#'
+    __HASH: str = "#"
     __SINGLE_TRIPLE_QUOTE = "'''"
     __DOUBLE_TRIPLE_QUOTE = '"""'
 
@@ -23,12 +24,13 @@ class LineState:
     @staticmethod
     def __can_remove_hash(hash_index: int, double_quote_index: int, single_quote_index: int) -> bool:
         return (double_quote_index != -1 and hash_index > double_quote_index) or (
-                single_quote_index != -1 and hash_index > single_quote_index)
+            single_quote_index != -1 and hash_index > single_quote_index
+        )
 
     @classmethod
     def __strip_inline_comment(cls, strip_line: str) -> str:
         most_hash_index = strip_line.rfind(cls.__HASH)
-        if most_hash_index != -1 and strip_line[most_hash_index:].rfind('}') != -1:
+        if most_hash_index != -1 and strip_line[most_hash_index:].rfind("}") != -1:
             return strip_line
         least_hash_index = strip_line.find(cls.__HASH)
         if most_hash_index == -1 and least_hash_index == -1:
@@ -52,13 +54,12 @@ class LineState:
     @classmethod
     def __endswith_triple_quote(cls, strip_line: str) -> bool:
         effect = "with vpunch"
-        return strip_line.endswith(cls.__SINGLE_TRIPLE_QUOTE) or strip_line.endswith(
-            f"{cls.__SINGLE_TRIPLE_QUOTE} {effect}") or strip_line.endswith(
-            cls.__DOUBLE_TRIPLE_QUOTE) or strip_line.endswith(f"{cls.__DOUBLE_TRIPLE_QUOTE} {effect}")
-
-    @staticmethod
-    def __endswith_vpunch(strip_line: str) -> bool:
-        return strip_line.endswith("with vpunch")
+        return (
+            strip_line.endswith(cls.__SINGLE_TRIPLE_QUOTE)
+            or strip_line.endswith(f"{cls.__SINGLE_TRIPLE_QUOTE} {effect}")
+            or strip_line.endswith(cls.__DOUBLE_TRIPLE_QUOTE)
+            or strip_line.endswith(f"{cls.__DOUBLE_TRIPLE_QUOTE} {effect}")
+        )
 
     @classmethod
     def __has_triple_quote(cls, strip_line: str) -> bool:
@@ -70,7 +71,7 @@ class LineState:
 
     def has_loose_double_quote(self) -> bool:
         """Check for unpaired double quote."""
-        no_escaped_quotes = self._strip_line.replace(r'\"', "|")
+        no_escaped_quotes = self._strip_line.replace(r"\"", "|")
         return no_escaped_quotes.count(LineState.__DOUBLE_QUOTE) % 2 != 0
 
     @staticmethod

@@ -55,6 +55,7 @@ class TestCharacter(unittest.TestCase):
                     "default translate5 = Character( _( ' ' ))",
                     'define think = Character("{i}Thoughts{i}")',
                     'define ci = Character("[persistent.player_name]", color="#4169e1", what_suffix="{/i}", what_prefix="{i}")',
+                    'define ci2 = Character("para",who_color="#1D7BDC", what_prefix="(", what_suffix=")")',
                     'define miami = Character("Miami\'s Inner Monologue")',
                     'define miami2 = Character("Miami\'s Inner voice")',
                     'define miami3 = Character("Miami\'s inner Monologue")',
@@ -186,6 +187,8 @@ class TestCharacter(unittest.TestCase):
             101: 'st "The mystery deepened."',
             # More empty characters
             102: 'none5 "And so the story would move forward."',
+            # Dialogue parenthesis
+            103: 'ci2 "And so the story would move forward."',
         }
 
     def setUp(self) -> None:
@@ -277,3 +280,7 @@ class TestCharacter(unittest.TestCase):
     def test_nvl(self):
         obj = validate_obj(SpeakerRules.NVL_BASIC.value)
         self.start_object(obj, [97])
+
+    def test_object_parenthesis(self):
+        obj = validate_obj(SpeakerRules.OBJECT_PARENTHESIS.value)
+        self.start_object(obj, [103])

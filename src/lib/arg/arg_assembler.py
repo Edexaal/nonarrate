@@ -116,7 +116,10 @@ class ArgAssembler:
                     ObjectStrategy(SpeakerRules.OBJECT_ITALIC.value),
                 ]
             case FilterTag.KEEP_PARENTHESIS.value:
-                return cls.__dialogue_filter(DialogueRules.PARENTHESIS.value, img_attrs)
+                return [
+                    cls.__dialogue_filter(DialogueRules.PARENTHESIS.value, img_attrs),
+                    ObjectStrategy(SpeakerRules.OBJECT_PARENTHESIS.value),
+                ]
             case FilterTag.KEEP_COMMON_QUOTED_CHARS.value:
                 return IValidatorChainSolo(SpeakerRules.CHARACTER_BASIC.value)
             case FilterTag.KEEP_EMPTY_OBJ_CHARS.value:

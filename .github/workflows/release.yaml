@@ -28,4 +28,5 @@ jobs:
         if-no-files-found: error
         retention-days: 1
         path: dist/nonarrate*
+        archive: false
 

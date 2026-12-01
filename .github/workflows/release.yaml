@@ -1,8 +1,6 @@
 name: release artifact
 
-on:
-  release:
-    types: [unpublished, edited]
+on: push
 
 jobs:
   build:

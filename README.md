@@ -3,6 +3,8 @@
   <p>A tool for removing narration and thoughts from Ren'Py visual novel games.</p>
 </div>
 
+[![Tests](https://github.com/Edexaal/nonarrate/actions/workflows/test.yml/badge.svg)](https://github.com/Edexaal/nonarrate/actions/workflows/test.yml)
+
 ## Idea
 
 A story should unfold *organically*. Let the **environment**, characters' **actions**,

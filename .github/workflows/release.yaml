@@ -23,7 +23,7 @@ jobs:
       run: |
         pyinstaller --name nonarrate --onefile src/lib/main.py
     - name: Upload artifact
-      uses: actions/upload-artifact@7.0.2
+      uses: actions/upload-artifact@7
       with:
         if-no-files-found: error
         retention-days: 1

@@ -21,7 +21,7 @@ jobs:
         pip install pyinstaller
     - name: Create artifact
       run: |
-        pyinstaller --name nonarrate-${{ matrix.os }} --onefile src/lib/main.py
+        pyinstaller --name nonarrate-${{ RUNNER_OS }}-${{ RUNNER_ARCH }} --onefile src/lib/main.py
     - name: Upload artifact
       uses: actions/upload-artifact@v7
       with:

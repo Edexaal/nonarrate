@@ -1,3 +1,4 @@
+from .var_speaker_rule import VarSpeakerRule
 from .punctuation_parenthesis import PunctuationParenthesisRule
 from . import common_patterns as common
 from .dialogue_rule import DialogueRule
@@ -17,7 +18,7 @@ from .object_rule import ObjectRule
 from .char_rule import CharRule
 from .text_tag_rule import TextTagRule
 from .quote_surround_rule import QuoteSurroundRule
-from .var_rule import VarRule
+from .var_python_rule import VarPythonRule
 from enum import Enum
 
 
@@ -99,7 +100,9 @@ class SpeakerRules(Enum):
     OBJECT_VAR = VarObjectRule
     # $ narrator_variable = Character(...)
     # $ narrator_variable = "narrator"
-    VAR = VarRule
+    PYTHON_VAR = VarPythonRule
+    # narrator_variable "This is a piece of dialogue"
+    SPEAKER_VAR = VarSpeakerRule
     # NVL Mode narrator: define/default v = nvl_narrator
     # Ref: https://www.renpy.org/doc/html/nvl_mode.html#getting-started
     NVL_BASIC = Rule(r" = nvl_narrator\s*$")

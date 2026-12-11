@@ -17,7 +17,8 @@ package "Speaker" {
   class VarObjectRule
   class BasicObjectRule
   class BasicCharRule
-  class VarRule
+  class VarPythonRule
+  class VarSpeakerRule
 }
 package "Multi-Quote" {
   class QuoteCueRule
@@ -28,7 +29,8 @@ package "Multi-Quote" {
 Rule <|-- CharRule
 Rule <|-- ObjectRule
 Rule <|-- VarObjectRule
-Rule <|-- VarRule
+Rule <|-- VarPythonRule
+Rule <|-- VarSpeakerRule
 Rule <|-- TextTagRule
 Rule <|-- QuoteCueRule
 Rule <|-- QuoteTextTagRule

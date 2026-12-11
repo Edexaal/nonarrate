@@ -294,6 +294,13 @@ class CLIParser:
             nargs="*",
             help="Remove dialogues beginning with a parenthesis containing a word/phrase.",
         )
+        self.__add_custom_filter_arg(
+            FilterTag.SPEAKER_VARS.value,
+            "--sv",
+            metavar="SPEAKER_VARIABLE_NAMES",
+            nargs="*",
+            help="Removes speaker(s) by their variable name.",
+        )
 
     def __add_no_filters(self, optnames: dict[str, str]):
         has_default = False

@@ -82,9 +82,12 @@ class TestArgAssembler(unittest.TestCase):
             FilterTag.PARENTHETICALS.value,
             "Whisper",
             "Grumbles",
+            FilterTag.SPEAKER_VARS.value,
+            "tomley",
+            "gaberiel",
         ]
         args.extend(self.allBoolOptions)
-        self.start(args, 14)
+        self.start(args, 16)
 
     def test_regex_chain(self):
         args = [

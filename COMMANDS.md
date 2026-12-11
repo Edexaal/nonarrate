@@ -307,7 +307,8 @@ These filters deal with the **speaker** portion of a dialogue box.
 > [`DynamicCharacter()`](https://www.renpy.org/wiki/renpy/doc/reference/functions/DynamicCharacter) is an outdated usage of `Character()` and is also supported by nonarrate!
 
 > [!NOTE]
-> `Character()` assignments through [`character` Store](https://www.renpy.org/doc/html/dialogue.html#the-character-store) is now supported.
+> `Character()` assignments through [`character` Store](https://www.renpy.org/doc/html/dialogue.html#the-character-store) is now supported
+> by default.
 >
 > **Example:** `define character.robby = Character(...)`
 
@@ -321,8 +322,8 @@ These filters deal with the **speaker** portion of a dialogue box.
 | --quoted-chars,<br>--qc    | “Lily's Inner Self” “It would be a good idea to distract them first”                                                                    | Custom speaker wrapped in quotes                                                                      |
 | --renpy-vars,<br>--rv      | define se = Character("Sue", …)<br>default se = Character("Sue", ...)                                                                   | Custom speaker saved to a *variable* name using **Ren'Py** syntax. In this example, its `se`.         |
 | --python-vars,<br>--pv     | $ il = Character("Iz")                                                                                                                  | Custom speaker saved to a *variable* name using **Python** syntax. In this example, its `il`          |
+| --speaker-vars,<br>--sv | tom "This is a piece of dialogue" | Remove dialogue with this speaker variable name (Ex: tom). |
 | --keep-nvl                 | nvl = nvl_narrator<br> nvl_narrator "Not long before the storm"                                                                                                                      | Narrator in NVL-Mode. Includes builtin `nvl_narrator`                                                                  |
-
 ***—keep-common-obj-chars***
 
 ```bash
@@ -359,14 +360,15 @@ the narrator can introduce itself as *Emily*, *Dev*, *The Chosen One*, or anythi
 nonarrate mycoolgame\game --renpy-vars nt bik naomi
 ```
 
-Removes speaker(s) saved to a  *variable* name using **Ren'Py syntax**.
-
-Sometimes it is easier to remove a narrator by their *variable* name.
+Removes speaker(s) saved to a *variable* name using **Ren'Py syntax**.
 
 To find the variable name, you must look into the `.rpy` files. A variable defined using **Ren'Py syntax** are any of the following:
 
 - `define <variable-name> =`
 - `default <variable-name> =`
+
+Once a variable is defined using the above syntax, nonarrate will then remove
+all dialogue spoken by `<variable-name`.
 
 > [!NOTE]
 > This option can use **REGEX**. Use `--regex` to enable this feature.
@@ -380,16 +382,47 @@ To find the variable name, you must look into the `.rpy` files. A variable defin
 nonarrate mycoolgame\game --python-vars nt bik naomi
 ```
 
-Removes speaker(s) saved to a  *variable* name using **Python syntax**.
+Removes speaker(s) saved to a *variable* name using **Python syntax**.
 
 To find the variable name, you must look into the `.rpy` files. A variable defined using **Python syntax** are any of the following:
 
 - `$ <variable-name> =`
+
+Once a variable is defined using the above syntax, nonarrate will then remove
+all dialogue spoken by `<variable-name`.
+
 **Example**
 
-```renpy
-\$ john = "Jonathon Doe"
+- `$ john = "Jonathon Doe"`
+
+> [!NOTE]
+> This option can use **REGEX**. Use `--regex` to enable this feature.
+>
+> See [REGEX Examples](#regex-examples) for examples.
+
+***--speaker-vars***, ***—sv*** `<variable name>...`
+
+```bash
+# Removes speakers whose variable names in an `.rpy` file are: nt, bik, naomi
+nonarrate mycoolgame\game --speaker-vars nt bik naomi
 ```
+
+Removes speaker(s) by their variable name in a dialogue.
+
+Nonarrate looks at a dialogue structure and removes it based on the speaker's variable name.
+
+**Example**
+
+```
+```renpy
+mc "This is a piece of dialogue."
+```
+
+The rule looks at `mc` (speaker) and, based on user input, removes it.
+
+> [!NOTE]
+> Variable name does *not* need to be defined by **Ren'Py** or **Python** syntax
+> for this option to work, unlike `--python-vars` and `--renpy-vars`.
 
 > [!NOTE]
 > This option can use **REGEX**. Use `--regex` to enable this feature.

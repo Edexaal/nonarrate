@@ -21,6 +21,7 @@ class FilterTag(Enum):
     RENPY_VARS = "--renpy-vars"
     PYTHON_VARS = "--python-vars"
     PARENTHETICALS = "--parentheticals"
+    SPEAKER_VARS = "--speaker-vars"
 
 
 class SearchTag(Enum):

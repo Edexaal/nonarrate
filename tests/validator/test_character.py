@@ -189,6 +189,8 @@ class TestCharacter(unittest.TestCase):
             102: 'none5 "And so the story would move forward."',
             # Dialogue parenthesis
             103: 'ci2 "And so the story would move forward."',
+            # Any speaker variable
+            104: 'tom "Where the wind blows, I will follow."',
         }
 
     def setUp(self) -> None:
@@ -265,13 +267,18 @@ class TestCharacter(unittest.TestCase):
         obj = validate_obj(SpeakerRules.OBJECT_ITALIC.value)
         self.start_object(obj, [52, 53, 54, 55, 58, 59, 80, 82, 85])
 
-    def test_object_var(self):
+    def test_var_object(self):
         obj = validate_obj([SpeakerRules.OBJECT_VAR.value("pop"), SpeakerRules.OBJECT_VAR.value("pop5")])
         self.start_object(obj, [57, 100])
 
     def test_var_python(self):
-        obj = validate_obj([SpeakerRules.VAR.value("varvar"), SpeakerRules.VAR.value("varvar2")])
+        obj = validate_obj([SpeakerRules.PYTHON_VAR.value("varvar"), SpeakerRules.PYTHON_VAR.value("varvar2")])
         self.start_object(obj, [98, 99])
+
+    def test_var_speaker(self):
+        rule = SpeakerRules.SPEAKER_VAR.value("tom")
+        obj = validate_solo(rule)
+        self.start(obj, [104])
 
     def test_empty_char(self):
         obj = validate_solo(SpeakerRules.CHARACTER_NONE.value)

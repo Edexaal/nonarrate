@@ -19,6 +19,7 @@ class ArgAssembler:
         FilterTag.OBJ_CHARS.value: ObjectStrategy,
         FilterTag.PYTHON_VARS.value: ObjectStrategy,
         FilterTag.PARENTHETICALS.value: IValidatorChainSolo,
+        FilterTag.SPEAKER_VARS.value: IValidatorChainSolo,
     }
     __quote_validators: list[IValidatorChain] = [
         IValidatorChainSolo(QuoteRules.EXPRESSION_CUE_TILDA.value),
@@ -85,7 +86,10 @@ class ArgAssembler:
             SpeakerRules.OBJECT_VAR.value,
         )
         current_validator = cls.__narg_filter(
-            current_validator, cls.__escape(args, args.python_vars), FilterTag.PYTHON_VARS.value, SpeakerRules.VAR.value
+            current_validator,
+            cls.__escape(args, args.python_vars),
+            FilterTag.PYTHON_VARS.value,
+            SpeakerRules.PYTHON_VAR.value,
         )
         current_validator = cls.__narg_filter(
             current_validator,
@@ -93,6 +97,12 @@ class ArgAssembler:
             FilterTag.PARENTHETICALS.value,
             DialogueRules.PARENTHETICAL.value,
             args.img_attrs,
+        )
+        current_validator = cls.__narg_filter(
+            current_validator,
+            cls.__escape(args, args.speaker_vars),
+            FilterTag.SPEAKER_VARS.value,
+            SpeakerRules.SPEAKER_VAR.value,
         )
 
     @staticmethod

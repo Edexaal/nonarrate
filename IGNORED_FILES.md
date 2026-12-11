@@ -23,11 +23,11 @@ Placed here are a list of files and folders _nonarrate_ will ignore by default.
 |                   |               |           |            |
 |:-----------------:|:-------------:|:---------:|:----------:|
 |        gui        |    options    |  extras   |  video(s)  |
-| kinetic_text_tags | chapterselect | credit(s) | disclaimer |
+| kinetic_text_tags | chapterselect | cgs | disclaimer |
 |   hsceneselect    |  transitions  | y_outline |  00warper  |
 |       wordcounter       |     audio     |   wipes   |   scenes   |
 |      keymap       | background(s) |   movie(s)           | custom_settings             |
-| patchcheck | phonetexting |  | |
+| patchcheck | phonetexting | cursor  | keybindings |
 
 ## Invalid Globs
 
@@ -38,4 +38,4 @@ Placed here are a list of files and folders _nonarrate_ will ignore by default.
 |   `*camera*`   |  `*minigame"`  |    `*screen*`    |     `[Rr]eplay*`      |
 | `*[Ff]unction?` |  `*[Ss]tyle*`  | `*[Tt]ransform*` |   `*[Aa]nimation*`    |
 | `*[Ss]prite*`| `[mM]usic*`| `*effect*`| `*replay*`|  
-| `gui[ _]*` | `*[ _]gui`| | |
+| `gui[ _]*` | `*[ _]gui`| `*[dD]ebug*`| `[Cc]redit*`|

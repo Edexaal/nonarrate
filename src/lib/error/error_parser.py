@@ -10,8 +10,8 @@ from lib.log import Log
 class ErrorParser:
     """Parse Ren'Py error logs into structured errors objects."""
 
-    _dest_pat: re.Pattern = re.compile(r"(?:and )?File\s+.+?(game/.+\.rpy)")
-    _line_num_pat: re.Pattern = re.compile(r".+line (\d+):")
+    _dest_pat: re.Pattern = re.compile(r"(?:(?:(?:and )?File)|On line)\s+.+?(game/.+\.rpy)")
+    _line_num_pat: re.Pattern = re.compile(r".+?line (\d+)")
 
     @staticmethod
     def _regex_match(pattern: re.Pattern | None, line: str, transform_func=None) -> typing.Any:
@@ -69,7 +69,11 @@ class ErrorParser:
         total_errors_log = 0
         for line in file_info.lines:
             strip_line = line.strip()
-            if not strip_line.startswith("File") and not strip_line.startswith("and File"):
+            if (
+                not strip_line.startswith("File")
+                and not strip_line.startswith("and File")
+                and not strip_line.startswith("On line")
+            ):
                 continue
             error = cls._parse_error(line)
             if error.category is not None:

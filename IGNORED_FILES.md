@@ -15,6 +15,7 @@ Placed here are a list of files and folders _nonarrate_ will ignore by default.
 | replay(s) |    bg    |       bgm       |   anim   |
 |    vi     |    vo    |       img       |  camera  |
 | animations | director | libraries | utilties |
+| graphic | graphics | | |
 
 ## Invalid Files
 
@@ -34,7 +35,7 @@ Placed here are a list of files and folders _nonarrate_ will ignore by default.
 |                |                |                  |                       |
 |:--------------:|:--------------:|:----------------:|:---------------------:|
 | `*[gG]allery*` |  `[Vv]oice*`   | `[Aa][Tt][Ll]_*` | `[Aa]ction[Ee]ditor*` |
-|  `*highlight`  | `achievement*` |    `*viewer*`    |       `*[Ii]mage*`       |
+|  `*highlight`  | `*achievement*` |    `*viewer*`    |       `*[Ii]mage*`       |
 |   `*camera*`   |  `*minigame*`  |    `*screen*`    |     `[Rr]eplay*`      |
 | `*[Ff]unction?` |  `*[Ss]tyle*`  | `*[Tt]ransform*` |   `*[Aa]nimation*`    |
 | `*[Ss]prite*`| `[mM]usic*`| `*effect*`| `*replay*`|  
